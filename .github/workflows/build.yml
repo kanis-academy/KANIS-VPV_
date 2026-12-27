@@ -6,7 +6,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Décompresser le ZIP s'il est présent
-        run: if [ -f KANIS-VPN.zip ]; then unzip -o KANIS-VPN.zip; fi
+        run: if [ -f "KANIS-VPN (1).zip" ]; then unzip -o "KANIS-VPN (1).zip"; fi
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: '17' }
       - uses: gradle/actions/setup-gradle@v3
@@ -16,4 +16,3 @@ jobs:
         with:
           name: KANIS-VPN-apk
           path: app/build/outputs/apk/debug/app-debug.apk
-          
