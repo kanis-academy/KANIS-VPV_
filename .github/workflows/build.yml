@@ -5,8 +5,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Décompresser le ZIP s'il est présent
-        run: if [ -f "KANIS-VPN (1).zip" ]; then unzip -o "KANIS-VPN (1).zip"; fi
+      - name: Décompresser le ZIP
+        run: |
+          ls -la
+          if [ -f "KANIS VPN (1).zip" ]; then f="KANIS VPN (1).zip"; else f=$(ls *.zip | head -n 1); fi
+          unzip -o "$f"
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: '17' }
       - uses: gradle/actions/setup-gradle@v3
